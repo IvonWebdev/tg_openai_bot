@@ -1,23 +1,27 @@
 import { bot } from "./bot";
-import { globalContext, YCContext } from "./config/context";
+// import { globalContext, YCContext } from "./config/context";
 
 
-export const handler = async function (event: any, context: YCContext) {
-  globalContext.context = context;
+// export const handler = async function (event: any, context: YCContext) {
+//   globalContext.context = context;
 
-  try {
-    await bot.init();
-    await bot.handleUpdate(JSON.parse(event.body));
-  } catch (e) {
-    console.error("Failed to handle update:", (e as Error).message);
-  }
+//   try {
+//     await bot.init();
+//     await bot.handleUpdate(JSON.parse(event.body));
+//   } catch (e) {
+//     console.error("Failed to handle update:", (e as Error).message);
+//   }
 
-  return { statusCode: 200, body: "" };
-};
+//   return { statusCode: 200, body: "" };
+// };
 
 
-if(process.env.NODE_ENV === "development") {
-  bot.start({onStart: () => {
-    console.log("Bot started");
-  }});
-}
+// if(process.env.NODE_ENV === "development") {
+//   bot.start({onStart: () => {
+//     console.log("Bot started");
+//   }});
+// }
+
+bot.start({onStart: ()=>{
+  console.log('Bot started');
+}})
